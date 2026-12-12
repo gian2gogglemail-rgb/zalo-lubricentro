@@ -1,0 +1,139 @@
+/* ZALO LUBRICENTRO — estilos. Colores editables en :root */
+:root{
+  --black:#121212; --graphite:#1f2124; --graphite2:#2b2e33; --white:#fff; --paper:#f3f3f1;
+  --orange:#ff6a13; --orange-d:#e05500; --muted:#9a9ea5;
+  --f-head:'Barlow Condensed','Arial Narrow',sans-serif; --f-body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1.05rem/1.65 var(--f-body);color:var(--graphite);background:var(--white);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:var(--orange);color:#000;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:0}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;line-height:1;letter-spacing:.01em}
+h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:1rem;text-transform:uppercase}
+.lead{max-width:60ch;font-size:1.15rem;margin-bottom:2rem;color:#4a4e55}
+.sec{padding:clamp(4rem,9vw,7rem) 0}
+.sec--dark{background:var(--black);color:var(--white)}
+.sec--dark .lead{color:#c9ccd1}
+
+/* Botones */
+.btn{display:inline-block;background:var(--orange);color:#111;font-weight:700;padding:.95rem 1.6rem;border-radius:4px;text-decoration:none;border:2px solid var(--orange);transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{background:var(--orange-d);border-color:var(--orange-d);transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(255,106,19,.6)}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn--ghost:hover{background:#fff;color:#111;border-color:#fff;box-shadow:none}
+.btn--sm{padding:.55rem 1.1rem;font-size:.95rem}
+
+/* Navbar */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(18,18,18,.94);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(0,0,0,.35)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;font:800 1.7rem/1 var(--f-head);letter-spacing:.06em}
+.brand span{display:flex;flex-direction:column}
+.brand small{font:600 .68rem var(--f-body);letter-spacing:.32em;text-transform:uppercase;color:var(--orange);margin-top:3px}
+.menu{display:flex;align-items:center;gap:1.8rem}
+.menu a:not(.btn){color:#fff;text-decoration:none;font-weight:500;position:relative;padding:.3rem 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:not(.btn):hover::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:.3s}
+.burger span:first-child{top:16px}.burger span:last-child{top:26px}
+.burger[aria-expanded=true] span:first-child{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{top:21px;transform:rotate(-45deg)}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;background:linear-gradient(135deg,#0d0d0d,#2b2e33 60%,#3a2414);overflow:hidden}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;animation:zoom 18s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 15%,rgba(10,10,10,.35) 70%),linear-gradient(0deg,rgba(10,10,10,.8),transparent 40%)}
+.hero__in{position:relative;z-index:2;padding:7rem 0 5rem}
+.hero__tag{display:inline-block;border-left:4px solid var(--orange);padding-left:.8rem;margin-bottom:1.5rem;font-weight:500;color:#e5e7ea;animation:up .8s .1s both}
+.hero h1{font-size:clamp(3.4rem,10.5vw,8rem);font-weight:800;text-transform:uppercase;line-height:.92;max-width:11ch;animation:up .9s .25s both}
+.hero__sub{max-width:52ch;margin:1.6rem 0 2.2rem;font-size:1.15rem;color:#d7d9dd;animation:up .9s .4s both}
+.hero__cta{display:flex;flex-wrap:wrap;gap:1rem;animation:up .9s .55s both}
+/* Varilla de aceite: marcas MIN/MAX */
+.dip{position:relative;margin-top:3.5rem;width:min(420px,100%);height:34px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 14px) bottom/100% 14px no-repeat;animation:up .9s .7s both}
+.dip i{position:absolute;left:0;bottom:0;height:34px;width:72%;border-bottom:4px solid var(--orange);background:linear-gradient(0deg,rgba(255,106,19,.35),transparent);transform-origin:left;animation:fill 1.8s .9s cubic-bezier(.2,.8,.2,1) both}
+.dip span{position:absolute;top:-1.6rem;font:600 .75rem var(--f-body);letter-spacing:.15em;color:var(--muted)}
+.dip span:last-child{right:0}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes zoom{from{transform:scale(1.12)}}
+
+/* Servicios */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.card{background:var(--paper);padding:2rem 1.6rem;border-radius:6px;border-bottom:4px solid transparent;transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--orange);box-shadow:0 18px 36px -18px rgba(0,0,0,.4)}
+.card svg{width:46px;height:46px;fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.2rem}
+.card h3{font-size:1.7rem;margin-bottom:.5rem}
+.card p{color:#4a4e55;font-size:.98rem}
+.card--more{background:var(--graphite);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.card--more p{color:#c9ccd1}
+.card--more a{color:var(--orange);font-weight:700;margin-top:1rem}
+
+/* Nosotros */
+.about{display:grid;grid-template-columns:auto 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.about__num strong{display:block;font:800 clamp(7rem,18vw,13rem)/.85 var(--f-head);color:var(--orange)}
+.about__num span{display:block;max-width:12ch;font-weight:500;color:#c9ccd1;margin-top:.8rem}
+
+/* Galería */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:.8rem}
+.gal figure{background:linear-gradient(135deg,var(--graphite),var(--graphite2));border-radius:6px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.07)}
+.g1{grid-column:span 2;grid-row:span 2}.g5{grid-column:span 2}
+
+/* Ubicación */
+.loc,.two{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.map{border-radius:6px;overflow:hidden;border:2px solid var(--graphite2);min-height:380px}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.4) contrast(1.05)}
+
+/* Contacto y horarios */
+.two{grid-template-columns:1fr 1fr;align-items:start}
+.clist{list-style:none;padding:0;margin:0 0 2rem}
+.clist li{display:flex;flex-direction:column;padding:1rem 0;border-bottom:1px solid #dcdcd8;font-size:1.2rem;font-weight:500}
+.clist span{font-size:.85rem;color:#6b6f76;font-weight:400}
+.clist a{text-decoration:none;transition:color .2s}.clist a:hover{color:var(--orange-d)}
+.hours{background:var(--graphite);color:#fff;padding:2rem;border-radius:6px}
+.hours table{width:100%;border-collapse:collapse}
+.hours th,.hours td{text-align:left;padding:.9rem 0;border-bottom:1px solid var(--graphite2);font-weight:500}
+.hours td{color:#d7d9dd}
+.hours tr.today th,.hours tr.today td{color:var(--orange)}
+.status{font-weight:700;margin-bottom:1rem}
+.status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--muted);margin-right:.5rem}
+.status.open::before{background:#3ddc84}.status.closed::before{background:#ff5252}
+.note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+
+/* Footer */
+.foot{background:var(--black);color:#c9ccd1;padding:3.5rem 0 0}
+.foot__in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot a{display:block;text-decoration:none;padding:.2rem 0;transition:color .2s}.foot a:hover{color:var(--orange)}
+.foot__brand{font:800 1.8rem var(--f-head);color:#fff;letter-spacing:.06em}.foot__brand small{color:var(--orange);font-size:1rem}
+.copy{text-align:center;font-size:.85rem;margin-top:2.5rem;padding:1.2rem;border-top:1px solid var(--graphite2)}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.wa:hover{transform:scale(1.1)}
+
+/* Scroll reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:860px){
+  .burger{display:block}
+  .menu{position:fixed;inset:72px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--black);padding:1rem 6% 1.6rem;transform:translateY(-130%);transition:transform .35s;visibility:hidden}
+  .menu.open{transform:none;visibility:visible}
+  .menu a:not(.btn){padding:.9rem 0;border-bottom:1px solid var(--graphite2)}
+  .menu .btn{text-align:center;margin-top:1rem}
+  .about,.loc,.two,.foot__in{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .g1,.g5{grid-column:span 2}.g1{grid-row:span 2}
+  .map,.map iframe{min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
